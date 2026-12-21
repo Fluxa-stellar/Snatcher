@@ -20,4 +20,6 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 
 ## Current stage
 
-The foundation, responsive arcade landing page, and shared navigation are in place. The game, accounts, leaderboard, rewards, and profile destinations are intentionally marked as upcoming; no gameplay, authentication, or blockchain integrations are implied yet.
+The responsive landing page, dashboard preview, and sign-in/register UI are in place. Dashboard figures are sample data. Authentication actions only redirect when `NEXT_PUBLIC_GOOGLE_AUTH_URL` is configured; wallet connection and gameplay are not active yet. Leaderboard, rewards, and profile destinations remain previews.
+
+Copy `.env.example` to `.env.local` to configure the frontend environment. Never put private keys or other secrets in `NEXT_PUBLIC_*` variables.

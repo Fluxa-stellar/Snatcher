@@ -2,15 +2,18 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Gamepad2, Gift, House, Trophy, UserRound } from "lucide-react";
+import { Gamepad2, Gift, House, LayoutDashboard, Trophy, UserRound } from "lucide-react";
 
 const navigation = [
   { href: "/", label: "Home", icon: House },
+  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/game", label: "Play", icon: Gamepad2 },
   { href: "/leaderboard", label: "Leaderboard", icon: Trophy },
   { href: "/rewards", label: "Rewards", icon: Gift },
   { href: "/profile", label: "Profile", icon: UserRound },
 ];
+
+const mobileNavigation = navigation.filter(({ href }) => href !== "/dashboard");
 
 export function AppNavigation() {
   const pathname = usePathname();
@@ -43,10 +46,13 @@ export function AppNavigation() {
             <span className="online-indicator" />
             <span>Arcade in progress</span>
           </div>
+          <Link className="header-auth" href="/login">
+            Sign in
+          </Link>
         </div>
       </header>
       <nav aria-label="Mobile navigation" className="mobile-nav">
-        {navigation.map(({ href, label, icon: Icon }) => (
+        {mobileNavigation.map(({ href, label, icon: Icon }) => (
           <Link
             aria-current={pathname === href ? "page" : undefined}
             className={`mobile-nav-link${pathname === href ? " mobile-nav-link-active" : ""}`}
