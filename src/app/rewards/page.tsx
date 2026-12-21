@@ -1,11 +1,10 @@
-import { ComingSoon } from "@/components/common/ComingSoon";
+import type { Metadata } from "next";
+import { RewardsExperience } from "@/components/rewards/RewardsExperience";
+
+export const metadata: Metadata = {
+  title: "Practice rewards · Token Snatcher",
+};
 
 export default function RewardsPage() {
-  return (
-    <ComingSoon
-      description="We’ll show game points separately from any future verified on-chain rewards. Nothing is being issued yet."
-      phase="Coming later · Rewards"
-      title="A little something for your best runs."
-    />
-  );
+  return <RewardsExperience />;
 }

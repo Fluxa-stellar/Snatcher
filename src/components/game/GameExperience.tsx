@@ -25,6 +25,7 @@ import type {
   GameSnapshot,
   GameStatus,
 } from "@/game-engine/types/game.types";
+import { readPlayerRecords, saveGameResult } from "@/services/playerRecords";
 
 const EMPTY_SNAPSHOT: GameSnapshot = {
   score: 0,
@@ -38,13 +39,6 @@ const EMPTY_SNAPSHOT: GameSnapshot = {
 };
 
 const DIFFICULTIES: Difficulty[] = ["easy", "normal", "hard"];
-const BEST_SCORE_KEY = "token-snatcher:best-score";
-
-function readBestScore(): number {
-  const storedScore = window.localStorage.getItem(BEST_SCORE_KEY);
-  const score = Number(storedScore);
-  return Number.isFinite(score) && score >= 0 ? score : 0;
-}
 
 export function GameExperience() {
   const gameHost = useRef<HTMLDivElement>(null);
@@ -65,14 +59,15 @@ export function GameExperience() {
 
   useEffect(() => {
     try {
-      const savedBest = readBestScore();
-      bestScoreValue.current = savedBest;
-      setBestScore(savedBest);
+      const records = readPlayerRecords();
+      bestScoreValue.current = records.bestScore;
+      setBestScore(records.bestScore);
     } catch (error) {
-      if (!(error instanceof DOMException)) {
-        throw error;
-      }
-      setStorageNotice("This browser blocks local storage, so your personal best will reset when you leave.");
+      setStorageNotice(
+        error instanceof Error
+          ? error.message
+          : "Player records could not be read from this browser.",
+      );
     }
   }, []);
 
@@ -103,16 +98,20 @@ export function GameExperience() {
             onSnapshot: setSnapshot,
             onFinished: (gameResult) => {
               setResult(gameResult);
-              const nextBest = Math.max(bestScoreValue.current, gameResult.score);
-              bestScoreValue.current = nextBest;
-              setBestScore(nextBest);
               try {
-                window.localStorage.setItem(BEST_SCORE_KEY, String(nextBest));
+                const records = saveGameResult(gameResult);
+                bestScoreValue.current = records.bestScore;
+                setBestScore(records.bestScore);
+                setStorageNotice("");
               } catch (error) {
-                if (!(error instanceof DOMException)) {
-                  throw error;
-                }
-                setStorageNotice("This browser blocked saving your personal best. It is still shown for this visit.");
+                const currentBest = Math.max(bestScoreValue.current, gameResult.score);
+                bestScoreValue.current = currentBest;
+                setBestScore(currentBest);
+                setStorageNotice(
+                  error instanceof Error
+                    ? `This round could not be saved on this browser: ${error.message}`
+                    : "This round could not be saved on this browser.",
+                );
               }
             },
           },
@@ -183,6 +182,11 @@ export function GameExperience() {
           </span>
         </div>
       </div>
+      {storageNotice && (
+        <p className="game-storage-notice game-storage-notice-visible" role="status">
+          {storageNotice}
+        </p>
+      )}
 
       {status === "ready" && (
         <section className="game-ready-panel" aria-label="Game setup">
@@ -337,9 +341,8 @@ export function GameExperience() {
                 <div><strong>{DIFFICULTY_LABELS[result.difficulty]}</strong><span>difficulty</span></div>
               </div>
               <p className="result-disclaimer">
-                Local practice score only. No account points or blockchain rewards were issued.
+                This score adds to local, non-redeemable practice points on this device. No account or blockchain reward was issued.
               </p>
-              {storageNotice && <p className="game-storage-notice" role="status">{storageNotice}</p>}
               <div className="result-actions">
                 <button className="button button-primary" onClick={startRound} type="button">
                   <RotateCcw aria-hidden="true" size={16} /> Play again

@@ -21,6 +21,6 @@ Open [http://localhost:3000](http://localhost:3000) to view the app.
 
 ## Current stage
 
-The responsive landing page, dashboard preview, sign-in/register UI, and playable Phaser free-play round are in place. Dashboard figures are sample data; practice scores are saved locally in the current browser. Authentication actions only redirect when `NEXT_PUBLIC_GOOGLE_AUTH_URL` is configured, and wallet connection is not active. Ranked play, live leaderboards, and on-chain rewards are not connected.
+The responsive landing page, dashboard, sign-in/register UI, playable Phaser free-play round, local player records, demo leaderboard, and local practice rewards are in place. Completed practice rounds update this browser's history, personal best, achievements, and non-redeemable practice-point total. Leaderboard opponents are sample data; rankings are not live. Authentication actions only redirect when `NEXT_PUBLIC_GOOGLE_AUTH_URL` is configured, wallet connection is not active, and ranked play/on-chain rewards are not connected.
 
 Copy `.env.example` to `.env.local` to configure the frontend environment. Never put private keys or other secrets in `NEXT_PUBLIC_*` variables.
