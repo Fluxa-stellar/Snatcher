@@ -7,6 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint .",
+    "test": "node --experimental-strip-types --test tests/game-systems.test.ts",
     "start": "next start"
   },
   "dependencies": {
@@ -14,14 +15,15 @@
     "emailjs-com": "^3.2.0",
     "lucide-react": "^0.468.0",
     "next": "^16.5.3",
+    "phaser": "^4.3.0",
     "prop-types": "^15.8.1",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "tailwindcss": "^4.3.3"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.3",
     "@eslint/js": "^10.0.1",
+    "@tailwindcss/postcss": "^4.3.3",
     "@types/node": "^22.15.30",
     "@types/react": "^19.2.18",
     "@types/react-dom": "^19.2.7",
